@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三峽老街美食攻略</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --paper: #F6EDD8;
+  --paper2: #EEE3C4;
+  --paper3: #E4D6AE;
+  --ink: #251A0D;
+  --ink2: #5C4230;
+  --ink3: #9A7B5E;
+  --red: #B83025;
+  --red-bg: #F9E8E6;
+  --amber: #A86415;
+  --amber-bg: #FBF0D9;
+  --green: #2E6010;
+  --green-bg: #EBF3DF;
+  --teal: #0C5E49;
+  --teal-bg: #DFF0EA;
+  --coral: #8C3018;
+  --coral-bg: #F9EAE6;
+  --purple: #47409E;
+  --purple-bg: #EDECFC;
+  --pink: #88284C;
+  --pink-bg: #F9E5ED;
+  --border: rgba(90,60,30,0.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  font-family: 'Noto Sans TC', sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 64px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 28px,
+    rgba(255,255,255,0.03) 28px,
+    rgba(255,255,255,0.03) 30px
+  );
+}
+.hero-sub {
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--amber-bg);
+  margin-bottom: 14px;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  position: relative;
+  margin-bottom: 16px;
+}
+.hero h1 em {
+  color: #F0C060;
+  font-style: normal;
+}
+.hero-desc {
+  font-size: 0.9rem;
+  color: rgba(246,237,216,0.7);
+  max-width: 440px;
+  margin: 0 auto 32px;
+  position: relative;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  position: relative;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat strong {
+  display: block;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #F0C060;
+}
+.hero-stat span {
+  font-size: 0.75rem;
+  color: rgba(246,237,216,0.6);
+  letter-spacing: 0.08em;
+}
+
+/* ── SECTION WRAPPER ── */
+.section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+.section-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-sub {
+  font-size: 0.82rem;
+  color: var(--ink3);
+  margin-bottom: 28px;
+  letter-spacing: 0.04em;
+}
+
+/* ── ROUTE STRIP ── */
+.route-strip {
+  background: var(--ink);
+  padding: 24px;
+}
+.route-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.route-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: rgba(246,237,216,0.5);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.route-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.route-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  padding: 6px 14px 6px 8px;
+  color: var(--paper);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.route-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.route-arrow {
+  color: rgba(246,237,216,0.3);
+  font-size: 1rem;
+}
+
+/* ── FOOD CARDS ── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+.food-card {
+  border-radius: 14px;
+  padding: 22px 20px 18px;
+  border: 1.5px solid transparent;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: fadeUp 0.5s ease both;
+}
+.food-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(37,26,13,0.14);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.food-card:nth-child(1) { animation-delay: 0.05s; }
+.food-card:nth-child(2) { animation-delay: 0.10s; }
+.food-card:nth-child(3) { animation-delay: 0.15s; }
+.food-card:nth-child(4) { animation-delay: 0.20s; }
+.food-card:nth-child(5) { animation-delay: 0.25s; }
+.food-card:nth-child(6) { animation-delay: 0.30s; }
+
+.card-num {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  border: 2.5px solid var(--paper);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.card-emoji {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: block;
+  line-height: 1;
+}
+.card-name {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.card-highlight {
+  font-size: 0.83rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.card-desc {
+  font-size: 0.8rem;
+  color: var(--ink2);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: rgba(0,0,0,0.06);
+  color: var(--ink2);
+}
+.tag.closed {
+  background: rgba(180,80,50,0.1);
+  color: var(--coral);
+}
+.tag.price {
+  font-weight: 600;
+}
+
+/* Card color themes */
+.theme-purple { background: var(--purple-bg); border-color: rgba(71,64,158,0.3); }
+.theme-purple .card-name { color: #2F2870; }
+.theme-purple .card-highlight { color: var(--purple); }
+.theme-purple .card-num { background: var(--purple); }
+.theme-purple .route-num { background: var(--purple-bg); color: var(--purple); border: 1.5px solid var(--purple); }
+
+.theme-amber { background: var(--amber-bg); border-color: rgba(168,100,21,0.3); }
+.theme-amber .card-name { color: #5C3A0A; }
+.theme-amber .card-highlight { color: var(--amber); }
+.theme-amber .card-num { background: var(--amber); }
+.theme-amber .route-num { background: var(--amber-bg); color: var(--amber); border: 1.5px solid var(--amber); }
+
+.theme-green { background: var(--green-bg); border-color: rgba(46,96,16,0.3); }
+.theme-green .card-name { color: #1A3D08; }
+.theme-green .card-highlight { color: var(--green); }
+.theme-green .card-num { background: var(--green); }
+.theme-green .route-num { background: var(--green-bg); color: var(--green); border: 1.5px solid var(--green); }
+
+.theme-teal { background: var(--teal-bg); border-color: rgba(12,94,73,0.3); }
+.theme-teal .card-name { color: #063D30; }
+.theme-teal .card-highlight { color: var(--teal); }
+.theme-teal .card-num { background: var(--teal); }
+.theme-teal .route-num { background: var(--teal-bg); color: var(--teal); border: 1.5px solid var(--teal); }
+
+.theme-coral { background: var(--coral-bg); border-color: rgba(140,48,24,0.3); }
+.theme-coral .card-name { color: #4A1A0A; }
+.theme-coral .card-highlight { color: var(--coral); }
+.theme-coral .card-num { background: var(--coral); }
+.theme-coral .route-num { background: var(--coral-bg); color: var(--coral); border: 1.5px solid var(--coral); }
+
+.theme-pink { background: var(--pink-bg); border-color: rgba(136,40,76,0.3); }
+.theme-pink .card-name { color: #4A1028; }
+.theme-pink .card-highlight { color: var(--pink); }
+.theme-pink .card-num { background: var(--pink); }
+.theme-pink .route-num { background: var(--pink-bg); color: var(--pink); border: 1.5px solid var(--pink); }
+
+/* ── MAP SECTION ── */
+.map-section {
+  background: var(--paper2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 24px;
+}
+.map-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.map-box {
+  background: #EDE3C6;
+  border: 2px solid #C4AD84;
+  border-radius: 14px;
+  padding: 28px 20px;
+  position: relative;
+  box-shadow: 5px 5px 0 #C4AD84, 10px 10px 0 #B89C70;
+  margin-top: 12px;
+}
+.map-box svg {
+  width: 100%;
+  display: block;
+}
+
+/* ── TIPS SECTION ── */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.tip-card {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 16px;
+}
+.tip-icon {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  display: block;
+}
+.tip-title {
+  font-weight: 500;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.tip-body {
+  font-size: 0.78rem;
+  color: var(--ink2);
+  line-height: 1.6;
+}
+
+/* ── NEARBY ── */
+.nearby-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.nearby-chip {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 0.83rem;
+  color: var(--ink2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nearby-chip strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.88rem;
+  margin-bottom: 2px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  color: rgba(246,237,216,0.5);
+  text-align: center;
+  padding: 28px 24px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+footer strong {
+  color: #F0C060;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 520px) {
+  .hero h1 { font-size: 1.9rem; }
+  .hero-stats { gap: 20px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr 1fr; }
+  .route-flow { gap: 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-sub">新北市三峽區 · 一日美食攻略</p>
+  <h1>三峽老街<br><em>必吃六味</em></h1>
+  <p class="hero-desc">清代古街、巴洛克拱廊，從銅板豬血糕到老字號金牛角，30 分鐘走透透。</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>6</strong><span>必吃攤位</span></div>
+    <div class="hero-stat"><strong>30</strong><span>分鐘步行</span></div>
+    <div class="hero-stat"><strong>$20</strong><span>最低消費</span></div>
+    <div class="hero-stat"><strong>1847</strong><span>清代建街</span></div>
+  </div>
+</section>
+
+<!-- ROUTE STRIP -->
+<div class="route-strip">
+  <div class="route-inner">
+    <p class="route-label">建議遊覽順序</p>
+    <div class="route-flow">
+      <div class="route-item">
+        <span class="route-num" style="background:var(--purple);color:#fff">①</span>
+        🩸 豬血糕
+      </div>
+      <span class="route-arrow">→</span>
+      <div class="route-item">
+        <span class="route-num" style="background:var(--amber);color:#fff">②</span>
+        🥐 金牛角
+      </div>
+      <span class="route-arrow">→</span>
+      <div class="route-item">
+        <span class="route-num" style="background:var(--green);color:#fff">③</span>
+        🌭 炭烤香腸
+      </div>
+      <span class="route-arrow">→</span>
+      <div class="route-item">
+        <span class="route-num" style="background:var(--teal);color:#fff">④</span>
+        🌽 冬瓜茶
+      </div>
+      <span class="route-arrow">→</span>
+      <div class="route-item">
+        <span class="route-num" style="background:var(--coral);color:#fff">⑤</span>
+        🍜 米苔目
+      </div>
+      <span class="route-arrow">→</span>
+      <div class="route-item">
+        <span class="route-num" style="background:var(--pink);color:#fff">⑥</span>
+        🫘 豆花收尾
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOD CARDS -->
+<section class="section">
+  <h2 class="section-title">六大必吃</h2>
+  <p class="section-sub">從老街入口走到廟口，邊走邊吃剛剛好</p>
+  <div class="cards-grid">
+
+    <!-- ① 豬血糕 -->
+    <div class="food-card theme-purple">
+      <div class="card-num" style="background:var(--purple)">①</div>
+      <span class="card-emoji">🩸</span>
+      <div class="card-name">鄭記三角豬血糕</div>
+      <div class="card-highlight" style="color:var(--purple)">老街最多人排隊</div>
+      <div class="card-desc">獨特三角造型，口感軟糯帶Q，裹上滿滿花生粉，淋獨家蒜味醬汁，加辣更銷魂。20年沒漲價，良心價格！</div>
+      <div class="card-meta">
+        <span class="tag price" style="background:rgba(71,64,158,0.12);color:var(--purple)">💰 $20/支</span>
+        <span class="tag" style="background:rgba(71,64,158,0.08);color:var(--purple)">📍 民權街87號</span>
+        <span class="tag closed">週三公休</span>
+        <span class="tag">11:00–17:30</span>
+      </div>
+    </div>
+
+    <!-- ② 金牛角 -->
+    <div class="food-card theme-amber">
+      <div class="card-num" style="background:var(--amber)">②</div>
+      <span class="card-emoji">🥐</span>
+      <div class="card-name">康喜軒金牛角</div>
+      <div class="card-highlight" style="color:var(--amber)">來三峽不吃等於沒來</div>
+      <div class="card-desc">牛角形狀的酥香麵包，口味多達數十種。夏天必試金牛角霜淇淋，世界首創，酥脆餅皮配冰淇淋絕配。</div>
+      <div class="card-meta">
+        <span class="tag price" style="background:rgba(168,100,21,0.12);color:var(--amber)">💰 $40起</span>
+        <span class="tag" style="background:rgba(168,100,21,0.08);color:var(--amber)">📍 民權街37號</span>
+        <span class="tag">09:00–18:00</span>
+      </div>
+    </div>
+
+    <!-- ③ 炭烤香腸 -->
+    <div class="food-card theme-green">
+      <div class="card-num" style="background:var(--green)">③</div>
+      <span class="card-emoji">🌭</span>
+      <div class="card-name">長福橋下炭烤香腸</div>
+      <div class="card-highlight" style="color:var(--green)">隱藏版排隊攤</div>
+      <div class="card-desc">祖師廟旁，整排香腸掛得像瀑布，炭火慢烤、咬下去爆汁，不需沾醬，鹹香自然到位。假日排隊人超多！</div>
+      <div class="card-meta">
+        <span class="tag price" style="background:rgba(46,96,16,0.12);color:var(--green)">💰 3條 $100</span>
+        <span class="tag" style="background:rgba(46,96,16,0.08);color:var(--green)">📍 清水街342號</span>
+        <span class="tag">09:00–18:00</span>
+      </div>
+    </div>
+
+    <!-- ④ 冬瓜茶 -->
+    <div class="food-card theme-teal">
+      <div class="card-num" style="background:var(--teal)">④</div>
+      <span class="card-emoji">🌽</span>
+      <div class="card-name">清水冬瓜王</div>
+      <div class="card-highlight" style="color:var(--teal)">祖師廟門口必喝</div>
+      <div class="card-desc">現場熬煮大冬瓜，不加任何香精色素，傳統古早味，甘甜清爽解膩。廟口旁的大冬瓜超好拍，打卡順便買。</div>
+      <div class="card-meta">
+        <span class="tag price" style="background:rgba(12,94,73,0.12);color:var(--teal)">💰 $60/杯</span>
+        <span class="tag" style="background:rgba(12,94,73,0.08);color:var(--teal)">📍 長福街15號</span>
+        <span class="tag">10:30–18:00</span>
+      </div>
+    </div>
+
+    <!-- ⑤ 米苔目 -->
+    <div class="food-card theme-coral">
+      <div class="card-num" style="background:var(--coral)">⑤</div>
+      <span class="card-emoji">🍜</span>
+      <div class="card-name">古伯手工米苔目</div>
+      <div class="card-highlight" style="color:var(--coral)">正餐首選，古早味</div>
+      <div class="card-desc">老街尾端，手工製作米苔目口感Q而不爛，肉燥香氣十足。必配肝連肉、嘴邊肉等小菜，份量紮實，銅板價超值。</div>
+      <div class="card-meta">
+        <span class="tag price" style="background:rgba(140,48,24,0.12);color:var(--coral)">💰 $60起</span>
+        <span class="tag" style="background:rgba(140,48,24,0.08);color:var(--coral)">📍 民權街9號</span>
+        <span class="tag closed">週一公休</span>
+        <span class="tag">08:00–19:00</span>
+      </div>
+    </div>
+
+    <!-- ⑥ 豆花 -->
+    <div class="food-card theme-pink">
+      <div class="card-num" style="background:var(--pink)">⑥</div>
+      <span class="card-emoji">🫘</span>
+      <div class="card-name">勇伯豆花</div>
+      <div class="card-highlight" style="color:var(--pink)">18種口味，甜蜜收尾</div>
+      <div class="card-desc">手工古法製作，豆花綿密細滑，黑糖水甜而不膩。珍珠豆花人氣最旺，珍珠彈牙、豆花滑順，逛完老街來一碗最消暑。</div>
+      <div class="card-meta">
+        <span class="tag price" style="background:rgba(136,40,76,0.12);color:var(--pink)">💰 $45起</span>
+        <span class="tag" style="background:rgba(136,40,76,0.08);color:var(--pink)">📍 民權街139號</span>
+        <span class="tag closed">週一公休</span>
+        <span class="tag">12:00–17:00</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MAP SECTION -->
+<section class="map-section">
+  <div class="map-container">
+    <h2 class="section-title">位置示意圖</h2>
+    <p class="section-sub">六家攤位集中在民權街一帶，步行可達</p>
+    <div class="map-box">
+      <svg viewBox="0 0 760 420" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>三峽老街美食位置示意圖</title>
+        <desc>標示六家必吃攤位在民權街一帶的位置</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <!-- 底色 -->
+        <rect x="0" y="0" width="760" height="420" fill="#EDE3C6" rx="8"/>
+
+        <!-- 街道：民權街（主幹，橫向中央） -->
+        <rect x="40" y="188" width="680" height="44" fill="#D8CA9E" stroke="#B8A070" stroke-width="0.8"/>
+        <text x="380" y="215" text-anchor="middle" font-size="13" font-family="Noto Sans TC,sans-serif" fill="#8C7440" font-weight="500">民 權 街（三峽老街主街）</text>
+
+        <!-- 清水街（縱向右側） -->
+        <rect x="598" y="60" width="34" height="300" fill="#D8CA9E" stroke="#B8A070" stroke-width="0.8"/>
+        <text x="615" y="220" text-anchor="middle" font-size="12" font-family="Noto Sans TC,sans-serif" fill="#8C7440" transform="rotate(-90,615,220)">清水街</text>
+
+        <!-- 長福街（縱向中右） -->
+        <rect x="520" y="60" width="30" height="180" fill="#D8CA9E" stroke="#B8A070" stroke-width="0.8"/>
+        <text x="535" y="160" text-anchor="middle" font-size="12" font-family="Noto Sans TC,sans-serif" fill="#8C7440" transform="rotate(-90,535,160)">長福街</text>
+
+        <!-- 民族路（縱向左側） -->
+        <rect x="62" y="60" width="30" height="300" fill="#D8CA9E" stroke="#B8A070" stroke-width="0.8"/>
+        <text x="77" y="220" text-anchor="middle" font-size="12" font-family="Noto Sans TC,sans-serif" fill="#8C7440" transform="rotate(-90,77,220)">民族路</text>
+
+        <!-- 祖師廟（地標） -->
+        <rect x="484" y="104" width="100" height="60" rx="6" fill="#F5C4A0" stroke="#C06030" stroke-width="1.5"/>
+        <text x="534" y="130" text-anchor="middle" font-size="13" font-family="Noto Serif TC,serif" fill="#6C2010" font-weight="700">清水祖師廟</text>
+        <text x="534" y="150" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#8C4020">必訪地標</text>
+
+        <!-- 停車場 -->
+        <rect x="100" y="104" width="88" height="42" rx="5" fill="#D0C8B0" stroke="#A09070" stroke-width="0.8"/>
+        <text x="144" y="122" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#5C5040">國小地下</text>
+        <text x="144" y="138" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#5C5040">停車場 🅿️</text>
+
+        <!-- 路線虛線 -->
+        <path d="M185 210 L260 210 L320 210 L380 210 L430 210" stroke="#8C5030" stroke-width="2" stroke-dasharray="7,5" fill="none" marker-end="url(#arr)"/>
+
+        <!-- 入口標示 -->
+        <text x="100" y="180" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#6C5030">← 入口</text>
+
+        <!-- ① 鄭記豬血糕 -->
+        <circle cx="168" cy="210" r="20" fill="#EDECFC" stroke="#47409E" stroke-width="2"/>
+        <text x="168" y="215" text-anchor="middle" font-size="14" font-family="Noto Sans TC,sans-serif" fill="#47409E" font-weight="700">①</text>
+        <line x1="168" y1="190" x2="168" y2="164" stroke="#47409E" stroke-width="1" stroke-dasharray="3,3"/>
+        <rect x="100" y="310" width="136" height="72" rx="7" fill="#EDECFC" stroke="#47409E" stroke-width="1.2"/>
+        <line x1="168" y1="230" x2="168" y2="310" stroke="#47409E" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="168" y="330" text-anchor="middle" font-size="12" font-family="Noto Serif TC,serif" fill="#2F2870" font-weight="700">🩸 鄭記豬血糕</text>
+        <text x="168" y="348" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#47409E">民權街87號</text>
+        <text x="168" y="363" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#47409E">$20/支｜週三休</text>
+        <text x="168" y="376" text-anchor="middle" font-size="10" font-family="Noto Sans TC,sans-serif" fill="#888">11:00–17:30</text>
+
+        <!-- ② 金牛角 -->
+        <circle cx="280" cy="210" r="20" fill="#FBF0D9" stroke="#A86415" stroke-width="2"/>
+        <text x="280" y="215" text-anchor="middle" font-size="14" font-family="Noto Sans TC,sans-serif" fill="#A86415" font-weight="700">②</text>
+        <line x1="280" y1="190" x2="280" y2="164" stroke="#A86415" stroke-width="1" stroke-dasharray="3,3"/>
+        <rect x="212" y="100" width="136" height="72" rx="7" fill="#FBF0D9" stroke="#A86415" stroke-width="1.2"/>
+        <text x="280" y="120" text-anchor="middle" font-size="12" font-family="Noto Serif TC,serif" fill="#5C3A0A" font-weight="700">🥐 康喜軒金牛角</text>
+        <text x="280" y="138" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#A86415">民權街37號</text>
+        <text x="280" y="153" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#A86415">$40起｜全年無休</text>
+        <text x="280" y="166" text-anchor="middle" font-size="10" font-family="Noto Sans TC,sans-serif" fill="#888">09:00–18:00</text>
+
+        <!-- ③ 香腸 -->
+        <circle cx="535" cy="264" r="20" fill="#EBF3DF" stroke="#2E6010" stroke-width="2"/>
+        <text x="535" y="269" text-anchor="middle" font-size="14" font-family="Noto Sans TC,sans-serif" fill="#2E6010" font-weight="700">③</text>
+        <line x1="535" y1="284" x2="535" y2="310" stroke="#2E6010" stroke-width="1" stroke-dasharray="3,3"/>
+        <rect x="467" y="310" width="136" height="72" rx="7" fill="#EBF3DF" stroke="#2E6010" stroke-width="1.2"/>
+        <text x="535" y="330" text-anchor="middle" font-size="12" font-family="Noto Serif TC,serif" fill="#1A3D08" font-weight="700">🌭 長福橋下香腸</text>
+        <text x="535" y="348" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#2E6010">清水街342號</text>
+        <text x="535" y="363" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#2E6010">3條$100｜全年</text>
+        <text x="535" y="376" text-anchor="middle" font-size="10" font-family="Noto Sans TC,sans-serif" fill="#888">09:00–18:00</text>
+
+        <!-- ④ 冬瓜茶 -->
+        <circle cx="535" cy="164" r="20" fill="#DFF0EA" stroke="#0C5E49" stroke-width="2"/>
+        <text x="535" y="169" text-anchor="middle" font-size="14" font-family="Noto Sans TC,sans-serif" fill="#0C5E49" font-weight="700">④</text>
+        <line x1="555" y1="164" x2="626" y2="140" stroke="#0C5E49" stroke-width="1" stroke-dasharray="3,3"/>
+        <rect x="626" y="104" width="120" height="72" rx="7" fill="#DFF0EA" stroke="#0C5E49" stroke-width="1.2"/>
+        <text x="686" y="124" text-anchor="middle" font-size="12" font-family="Noto Serif TC,serif" fill="#063D30" font-weight="700">🌽 清水冬瓜王</text>
+        <text x="686" y="142" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#0C5E49">長福街15號</text>
+        <text x="686" y="157" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#0C5E49">$60/杯</text>
+        <text x="686" y="170" text-anchor="middle" font-size="10" font-family="Noto Sans TC,sans-serif" fill="#888">10:30–18:00</text>
+
+        <!-- ⑤ 米苔目 -->
+        <circle cx="168" cy="140" r="20" fill="#F9EAE6" stroke="#8C3018" stroke-width="2"/>
+        <text x="168" y="145" text-anchor="middle" font-size="14" font-family="Noto Sans TC,sans-serif" fill="#8C3018" font-weight="700">⑤</text>
+        <!-- 注意：此攤位在老街尾端（入口側），故在左上 -->
+        <text x="168" y="75" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#8C3018">← 老街尾端</text>
+
+        <!-- ⑥ 豆花 -->
+        <circle cx="390" cy="210" r="20" fill="#F9E5ED" stroke="#88284C" stroke-width="2"/>
+        <text x="390" y="215" text-anchor="middle" font-size="14" font-family="Noto Sans TC,sans-serif" fill="#88284C" font-weight="700">⑥</text>
+        <line x1="390" y1="190" x2="390" y2="164" stroke="#88284C" stroke-width="1" stroke-dasharray="3,3"/>
+        <rect x="322" y="100" width="136" height="72" rx="7" fill="#F9E5ED" stroke="#88284C" stroke-width="1.2"/>
+        <text x="390" y="120" text-anchor="middle" font-size="12" font-family="Noto Serif TC,serif" fill="#4A1028" font-weight="700">🫘 勇伯豆花</text>
+        <text x="390" y="138" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#88284C">民權街139號</text>
+        <text x="390" y="153" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#88284C">$45起｜週一休</text>
+        <text x="390" y="166" text-anchor="middle" font-size="10" font-family="Noto Sans TC,sans-serif" fill="#888">12:00–17:00</text>
+
+        <!-- 北指向 -->
+        <text x="720" y="55" text-anchor="middle" font-size="14" font-family="Noto Sans TC,sans-serif" fill="#8C7440">↑</text>
+        <text x="720" y="72" text-anchor="middle" font-size="11" font-family="Noto Sans TC,sans-serif" fill="#8C7440">北</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="section">
+  <h2 class="section-title">實用小提示</h2>
+  <p class="section-sub">去之前先看一眼，省時省力省肚子</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <span class="tip-icon">🕙</span>
+      <div class="tip-title">最佳時段</div>
+      <div class="tip-body">平日上午 10–12 點，人少等待短。假日下午容易大排長龍，建議 9 點前到。</div>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🅿️</span>
+      <div class="tip-title">停車</div>
+      <div class="tip-body">建議停「三峽國小地下停車場」，步行約 5 分鐘進老街，假日比路邊好停多了。</div>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">📅</span>
+      <div class="tip-title">公休注意</div>
+      <div class="tip-body">週一：古伯米苔目＋勇伯豆花休息<br>週三：鄭記豬血糕休息<br>建議週末或週四、五前往。</div>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">💧</span>
+      <div class="tip-title">夏天必備</div>
+      <div class="tip-body">老街戶外無遮蔭，夏季務必帶水、撐傘或戴帽，廟口的冬瓜茶是最佳解暑飲品。</div>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🎨</span>
+      <div class="tip-title">藍染體驗</div>
+      <div class="tip-body">老街附近有三峽藍染工坊，可預約 DIY 藍染手作，每年 7–8 月有藍染節活動。</div>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🏛️</span>
+      <div class="tip-title">必看古蹟</div>
+      <div class="tip-body">三峽清水祖師廟石雕精美，被譽為東方藝術殿堂，逛完老街一定要進去看看。</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NEARBY -->
+<section class="section" style="padding-top:36px;padding-bottom:48px;">
+  <h2 class="section-title">周邊順遊</h2>
+  <p class="section-sub">三峽老街附近，車程 20–30 分鐘可到</p>
+  <div class="nearby-row">
+    <div class="nearby-chip">
+      <div>
+        <strong>🏺 鶯歌陶瓷老街</strong>
+        車程約 20 分 · 陶藝 DIY
+      </div>
+    </div>
+    <div class="nearby-chip">
+      <div>
+        <strong>🎨 大溪老街</strong>
+        車程約 25 分 · 豆干名產
+      </div>
+    </div>
+    <div class="nearby-chip">
+      <div>
+        <strong>🌊 十分老街</strong>
+        車程約 40 分 · 天燈祈福
+      </div>
+    </div>
+    <div class="nearby-chip">
+      <div>
+        <strong>🦀 深坑老街</strong>
+        車程約 30 分 · 臭豆腐一條街
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>三峽老街美食攻略 · 資訊僅供參考，實際營業時間以店家公告為準</p>
+  <p style="margin-top:6px">🐂 <strong>記得買金牛角回家當伴手禮！</strong></p>
+</footer>
+
+</body>
+</html>
